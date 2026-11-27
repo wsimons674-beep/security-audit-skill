@@ -48,22 +48,34 @@ Multiple runs against the same repo are additive. The skill uses prior ledgers a
 
 ## Installation
 
-Install the skill with the [Skills CLI](https://skills.sh):
+These commands pin the [Skills CLI](https://skills.sh) to version `1.9.1` and
+the skill source to the reviewed
+[repository commit](https://github.com/cloudflare/security-audit-skill/commit/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8).
+Before installing, verify that `npm view skills@1.9.1 dist.integrity` returns
+the expected integrity value:
+
+```text
+sha512-apCGOld13FyVhv3282T/PmDKdtaH/UI5idOGvzAfhOEsFu5lR5ih+oaYk8QbruH8Zyxh2DgBJORnnmOpz5s1Rw==
+```
+
+Install the skill for the current user:
 
 ```bash
-npx skills add https://github.com/cloudflare/security-audit-skill \
+npx skills@1.9.1 add cloudflare/security-audit-skill@c1c8a8c1471069fb0e188eeaff69b8e8db6564a8 \
   --skill security-audit
 ```
 
 Use `--global` for a user-level installation:
 
 ```bash
-npx skills add https://github.com/cloudflare/security-audit-skill \
+npx skills@1.9.1 add cloudflare/security-audit-skill@c1c8a8c1471069fb0e188eeaff69b8e8db6564a8 \
   --skill security-audit \
   --global
 ```
 
-Run `npx skills --help` for agent-selection and non-interactive options.
+Run `npx skills@1.9.1 --help` for agent-selection and non-interactive options.
+When updating, review the new CLI release and source commit, then update both
+pins and the expected package integrity value.
 
 ## Usage
 
